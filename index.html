@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Juan & Ivena</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Serif', 'Times New Roman'; background-color: #f8f4f0; color: #4a4a4a; }
+        .hero { background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); 
+                height: 100vh; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; color: white; text-align: center; }
+        .section { padding: 80px 20px; text-align: center; }
+        .btn-gold { background-color: #c5a059; color: white; border: none; padding: 10px 30px; }
+        .btn-gold:hover { background-color: #ac8b4a; color: white; }
+        .comment-box { background: white; border-radius: 10px; padding: 15px; margin-bottom: 10px; text-align: left; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div>
+            <h5 class="text-uppercase">The Wedding Reception of</h5>
+            <h1 class="display-2">Juan & Ivena</h1>
+            <p class="lead">01 . 05 . 2026</p>
+        </div>
+    </div>
+
+    <!-- Detail Acara -->
+    <div class="container section">
+        <h2>Save The Date</h2>
+        <p class="mt-4">Jumat, 1 Mei 2026</p>
+        <h4>Grand Mercure Mirama Hotel Surabaya</h4>
+        <p>Jl. Raya Darmo No.68-78, Surabaya</p>
+        <div class="ratio ratio-16x9 mt-4">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.653456383633!2d112.7374823153396!3d-7.279808994745582!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7f9502931448b%3A0x633a694a1d48c8!2sGrand%20Mercure%20Surabaya%20Mirama!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+
+    <!-- Foto/Video (Placeholder dari GDrive) -->
+    <div class="container section bg-white">
+        <h2>Our Moments</h2>
+        <div class="row mt-4">
+            <!-- Ganti ID_FOTO_ANDA dengan File ID dari Google Drive -->
+            <div class="col-md-4 mb-3"><img src="https://via.placeholder.com/400x500" class="img-fluid rounded" alt="Foto"></div>
+            <div class="col-md-4 mb-3"><img src="https://via.placeholder.com/400x500" class="img-fluid rounded" alt="Foto"></div>
+            <div class="col-md-4 mb-3">
+                <!-- Video Embed -->
+                <div class="ratio ratio-9x16">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RSVP Form -->
+    <div class="container section" style="max-width: 600px;">
+        <h2>RSVP</h2>
+        <p>Mohon konfirmasi kehadiran Anda</p>
+        <form id="rsvpForm" class="mt-4">
+            <div class="mb-3">
+                <input type="text" id="nama" class="form-control" placeholder="Nama Lengkap" required>
+            </div>
+            <div class="mb-3">
+                <select id="jumlah" class="form-select" required>
+                    <option value="" disabled selected>Jumlah Tamu</option>
+                    <option value="1">1 Orang</option>
+                    <option value="2">2 Orang</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <select id="status" class="form-select" required>
+                    <option value="Hadir">Saya Akan Hadir</option>
+                    <option value="Tidak Hadir">Maaf, Saya Tidak Bisa Hadir</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <textarea id="ucapan" class="form-control" rows="3" placeholder="Berikan Ucapan Selamat..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold w-100" id="submitBtn">Kirim Konfirmasi</button>
+        </form>
+    </div>
+
+    <!-- Ucapan/Wishes -->
+    <div class="container section">
+        <h3>Wishes</h3>
+        <div id="commentContainer" class="mt-4">
+            <p>Memuat ucapan...</p>
+        </div>
+    </div>
+
+    <script>
+        const scriptURL = 'SALIN_URL_WEB_APP_ANDA_DISINI'; // <-- GANTI DENGAN URL DARI GOOGLE APPS SCRIPT
+
+        // Ambil Data Ucapan
+        async function loadComments() {
+            try {
+                const response = await fetch(scriptURL);
+                const data = await response.json();
+                const container = document.getElementById('commentContainer');
+                container.innerHTML = '';
+                data.reverse().forEach(row => {
+                    if(row[4]) { // Jika ada ucapan
+                        container.innerHTML += `<div class="comment-box"><strong>${row[1]}</strong><br><small>${row[4]}</small></div>`;
+                    }
+                });
+            } catch (e) { console.error('Error!', e.message); }
+        }
+
+        // Kirim RSVP
+        document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Mengirim...";
+
+            const body = {
+                nama: document.getElementById('nama').value,
+                jumlah: document.getElementById('jumlah').value,
+                status: document.getElementById('status').value,
+                ucapan: document.getElementById('ucapan').value
+            };
+
+            try {
+                const response = await fetch(scriptURL, {
+                    method: 'POST',
+                    body: JSON.stringify(body)
+                });
+                const result = await response.json();
+                
+                if (result.result === "success") {
+                    alert("Terima kasih! Konfirmasi Anda telah kami terima.");
+                    document.getElementById('rsvpForm').reset();
+                    loadComments();
+                } else {
+                    alert(result.message); // Menampilkan pesan error jika nama double
+                }
+            } catch (e) {
+                alert("Terjadi kesalahan saat mengirim data.");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Kirim Konfirmasi";
+            }
+        });
+
+        window.onload = loadComments;
+    </script>
+</body>
+</html>
