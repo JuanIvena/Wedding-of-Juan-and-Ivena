@@ -3,116 +3,217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Undangan Pernikahan Juan & Ivena</title>
+    <title>The Wedding of Juan & Ivena</title>
+    
+    <!-- Google Fonts: Playfair Display (Serif Mewah) & Montserrat (Modern) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    
     <style>
-        body { font-family: 'Serif', 'Times New Roman'; background-color: #f8f4f0; color: #4a4a4a; }
-        .hero { background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); 
-                height: 100vh; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; color: white; text-align: center; }
-        .section { padding: 80px 20px; text-align: center; }
-        .btn-gold { background-color: #c5a059; color: white; border: none; padding: 10px 30px; }
-        .btn-gold:hover { background-color: #ac8b4a; color: white; }
-        .comment-box { background: white; border-radius: 10px; padding: 15px; margin-bottom: 10px; text-align: left; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        :root {
+            --gold: #c5a059;
+            --dark: #2c2c2c;
+            --light-bg: #fdfdfd;
+            --text-muted: #757575;
+        }
+
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--light-bg); color: var(--dark); overflow-x: hidden; }
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80'); /* GANTI DENGAN FOTO UTAMA ANDA */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+        .hero-content { border: 1px solid rgba(255,255,255,0.5); padding: 50px 30px; backdrop-filter: blur(2px); }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; letter-spacing: 3px; }
+        .hero p { font-size: 1.1rem; letter-spacing: 5px; text-transform: uppercase; }
+
+        /* SECTION STYLING */
+        .section-padding { padding: 100px 20px; }
+        .section-title { margin-bottom: 50px; position: relative; display: inline-block; }
+        .section-title::after { content: ""; width: 50px; height: 1px; background: var(--gold); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+        /* DETAILS BOX */
+        .event-card { border: 1px solid #eee; padding: 40px; background: white; transition: 0.3s; }
+        .event-card:hover { border-color: var(--gold); }
+
+        /* GALLERY */
+        .gallery-img { width: 100%; height: 400px; object-fit: cover; margin-bottom: 20px; border-radius: 2px; }
+
+        /* RSVP FORM */
+        .rsvp-container { background: #f9f6f2; padding: 60px 40px; border-radius: 5px; }
+        .form-control, .form-select { border: none; border-bottom: 1px solid #ccc; border-radius: 0; padding: 15px 5px; background: transparent; }
+        .form-control:focus { box-shadow: none; border-color: var(--gold); }
+        .btn-gold { background: var(--gold); color: white; border-radius: 0; padding: 12px 40px; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem; border: none; transition: 0.4s; }
+        .btn-gold:hover { background: var(--dark); color: white; }
+
+        /* WISHES BOX */
+        .wish-item { background: white; border-left: 3px solid var(--gold); padding: 20px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: left; }
+        .wish-name { font-weight: 600; color: var(--gold); margin-bottom: 5px; }
+        .wish-text { font-style: italic; color: var(--text-muted); }
+
+        /* MAP */
+        .map-container { filter: grayscale(100%) invert(90%) contrast(90%); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Hero Section -->
-    <div class="hero">
-        <div>
-            <h5 class="text-uppercase">The Wedding Reception of</h5>
-            <h1 class="display-2">Juan & Ivena</h1>
-            <p class="lead">01 . 05 . 2026</p>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <p>Save The Date</p>
+            <h1>Juan & Ivena</h1>
+            <p>01 . 05 . 2026</p>
         </div>
-    </div>
+    </section>
 
-    <!-- Detail Acara -->
-    <div class="container section">
-        <h2>Save The Date</h2>
-        <p class="mt-4">Jumat, 1 Mei 2026</p>
-        <h4>Grand Mercure Mirama Hotel Surabaya</h4>
-        <p>Jl. Raya Darmo No.68-78, Surabaya</p>
-        <div class="ratio ratio-16x9 mt-4">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.653456383633!2d112.7374823153396!3d-7.279808994745582!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7f9502931448b%3A0x633a694a1d48c8!2sGrand%20Mercure%20Surabaya%20Mirama!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" allowfullscreen="" loading="lazy"></iframe>
+    <!-- Intro -->
+    <section class="container section-padding text-center">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <h2 class="section-title">Our Wedding</h2>
+                <p class="lead serif mt-4">"And now these three remain: faith, hope and love. But the greatest of these is love."</p>
+                <p class="text-muted mt-3">Kami mengundang Anda untuk berbagi kebahagiaan dalam resepsi pernikahan kami.</p>
+            </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Foto/Video (Placeholder dari GDrive) -->
-    <div class="container section bg-white">
-        <h2>Our Moments</h2>
-        <div class="row mt-4">
-            <!-- Ganti ID_FOTO_ANDA dengan File ID dari Google Drive -->
-            <div class="col-md-4 mb-3"><img src="https://via.placeholder.com/400x500" class="img-fluid rounded" alt="Foto"></div>
-            <div class="col-md-4 mb-3"><img src="https://via.placeholder.com/400x500" class="img-fluid rounded" alt="Foto"></div>
-            <div class="col-md-4 mb-3">
-                <!-- Video Embed -->
-                <div class="ratio ratio-9x16">
+    <!-- Details -->
+    <section class="container section-padding">
+        <div class="row g-4 text-center">
+            <div class="col-md-6 offset-md-3">
+                <div class="event-card">
+                    <h3 class="serif mb-4">Wedding Reception</h3>
+                    <p class="mb-1"><strong>Jumat, 1 Mei 2026</strong></p>
+                    <p class="mb-4">18:30 WIB - Selesai</p>
+                    <hr style="width: 30%; margin: 20px auto; color: var(--gold);">
+                    <h4 class="serif">Grand Mercure Mirama Hotel</h4>
+                    <p class="text-muted">Jl. Raya Darmo No.68-78, Dr. Soetomo, Kec. Tegalsari, Kota Surabaya, Jawa Timur, 60264</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map -->
+    <section class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.653456383633!2d112.7374823153396!3d-7.279808994745582!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7f9502931448b%3A0x633a694a1d48c8!2sGrand%20Mercure%20Surabaya%20Mirama!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </section>
+
+    <!-- Gallery -->
+    <section class="container section-padding text-center">
+        <h2 class="section-title">Gallery</h2>
+        <div class="row mt-5">
+            <div class="col-md-4"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" class="gallery-img" alt="Gallery 1"></div>
+            <div class="col-md-4"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80" class="gallery-img" alt="Gallery 2"></div>
+            <div class="col-md-4">
+                <div class="ratio ratio-9x16 gallery-img">
+                    <!-- Ganti ID_VIDEO_DRIVE dengan ID video Anda -->
                     <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video" allowfullscreen></iframe>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- RSVP Form -->
-    <div class="container section" style="max-width: 600px;">
-        <h2>RSVP</h2>
-        <p>Mohon konfirmasi kehadiran Anda</p>
-        <form id="rsvpForm" class="mt-4">
-            <div class="mb-3">
-                <input type="text" id="nama" class="form-control" placeholder="Nama Lengkap" required>
+    <!-- RSVP & Wishes -->
+    <section class="container section-padding">
+        <div class="row g-5">
+            <!-- RSVP Form -->
+            <div class="col-md-6 text-center">
+                <div class="rsvp-container">
+                    <h2 class="serif">RSVP</h2>
+                    <p class="text-muted mb-5">Silakan konfirmasi kehadiran Anda</p>
+                    <form id="rsvpForm">
+                        <div class="mb-4 text-start">
+                            <label class="small text-muted">Nama Lengkap</label>
+                            <input type="text" id="nama" class="form-control" required>
+                        </div>
+                        <div class="mb-4 text-start">
+                            <label class="small text-muted">Jumlah Tamu</label>
+                            <select id="jumlah" class="form-select" required>
+                                <option value="1">1 Orang</option>
+                                <option value="2">2 Orang</option>
+                            </select>
+                        </div>
+                        <div class="mb-4 text-start">
+                            <label class="small text-muted">Konfirmasi Kehadiran</label>
+                            <select id="status" class="form-select" required>
+                                <option value="Hadir">Saya Akan Hadir</option>
+                                <option value="Tidak Hadir">Maaf, Tidak Bisa Hadir</option>
+                            </select>
+                        </div>
+                        <div class="mb-5 text-start">
+                            <label class="small text-muted">Ucapan Selamat</label>
+                            <textarea id="ucapan" class="form-control" rows="3"></textarea>
+                        </div>
+                        <button type="submit" id="submitBtn" class="btn btn-gold w-100">Kirim Konfirmasi</button>
+                    </form>
+                </div>
             </div>
-            <div class="mb-3">
-                <select id="jumlah" class="form-select" required>
-                    <option value="" disabled selected>Jumlah Tamu</option>
-                    <option value="1">1 Orang</option>
-                    <option value="2">2 Orang</option>
-                </select>
-            </div>
-            <div class="mb-3">
-                <select id="status" class="form-select" required>
-                    <option value="Hadir">Saya Akan Hadir</option>
-                    <option value="Tidak Hadir">Maaf, Saya Tidak Bisa Hadir</option>
-                </select>
-            </div>
-            <div class="mb-3">
-                <textarea id="ucapan" class="form-control" rows="3" placeholder="Berikan Ucapan Selamat..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-gold w-100" id="submitBtn">Kirim Konfirmasi</button>
-        </form>
-    </div>
 
-    <!-- Ucapan/Wishes -->
-    <div class="container section">
-        <h3>Wishes</h3>
-        <div id="commentContainer" class="mt-4">
-            <p>Memuat ucapan...</p>
+            <!-- Wishes Display -->
+            <div class="col-md-6 text-center">
+                <h2 class="serif">Wishes</h2>
+                <p class="text-muted mb-5">Doa & Harapan dari Teman & Keluarga</p>
+                <div id="commentContainer" style="max-height: 500px; overflow-y: auto; padding: 10px;">
+                    <p>Memuat ucapan...</p>
+                </div>
+            </div>
         </div>
-    </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="section-padding text-center">
+        <p class="serif" style="font-size: 1.5rem;">J & I</p>
+        <p class="small text-muted">Created for Juan & Ivena</p>
+    </footer>
 
     <script>
-        const scriptURL = 'SALIN_URL_WEB_APP_ANDA_DISINI'; // <-- GANTI DENGAN URL DARI GOOGLE APPS SCRIPT
+        // GANTI INI DENGAN URL WEB APP ANDA DARI GOOGLE APPS SCRIPT
+        const scriptURL = 'SALIN_URL_WEB_APP_ANDA_DISINI'; 
 
-        // Ambil Data Ucapan
+        // Fungsi Load Ucapan
         async function loadComments() {
             try {
                 const response = await fetch(scriptURL);
                 const data = await response.json();
                 const container = document.getElementById('commentContainer');
                 container.innerHTML = '';
+                
+                // Menampilkan hanya jika ada nama dan ucapan
                 data.reverse().forEach(row => {
-                    if(row[4]) { // Jika ada ucapan
-                        container.innerHTML += `<div class="comment-box"><strong>${row[1]}</strong><br><small>${row[4]}</small></div>`;
+                    if(row[1] && row[4]) {
+                        container.innerHTML += `
+                            <div class="wish-item">
+                                <div class="wish-name">${row[1]}</div>
+                                <div class="wish-text">"${row[4]}"</div>
+                            </div>`;
                     }
                 });
-            } catch (e) { console.error('Error!', e.message); }
+            } catch (e) {
+                document.getElementById('commentContainer').innerHTML = "<p>Gagal memuat ucapan.</p>";
+            }
         }
 
-        // Kirim RSVP
+        // Handle RSVP Form
         document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const submitBtn = document.getElementById('submitBtn');
-            submitBtn.disabled = true;
-            submitBtn.innerText = "Mengirim...";
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerText = "Mengirim...";
 
             const body = {
                 nama: document.getElementById('nama').value,
@@ -136,10 +237,10 @@
                     alert(result.message); // Menampilkan pesan error jika nama double
                 }
             } catch (e) {
-                alert("Terjadi kesalahan saat mengirim data.");
+                alert("Terjadi kesalahan teknis.");
             } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerText = "Kirim Konfirmasi";
+                btn.disabled = false;
+                btn.innerText = "Kirim Konfirmasi";
             }
         });
 
